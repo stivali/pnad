@@ -11,7 +11,7 @@ The repository brings together two independent applications: **(1)** importing m
 ├── docs/
 │   └── Stivali (2020) - Painel PNADC.pdf
 ├── indicadores/
-│   ├── indicadores.Rproj
+│   ├── serie_horas_trabalhadas.R
 │   └── serie_rd_taxa_desemprego.R
 ├── leitura/
 │   ├── R/
@@ -26,6 +26,7 @@ The repository brings together two independent applications: **(1)** importing m
     ├── desemprego_anual.png
     ├── desemprego_trimestral.png
     ├── graf_perdas_pnadc.png
+    ├── horas_trabalhadas_trimestral.csv
     ├── taxas_desemprego_anual.csv
     └── taxas_desemprego_trimestral.csv
 ```
@@ -64,6 +65,8 @@ The annual series uses **first-interview (V1)** files, except for **2020 and 202
 
 ### Indicator Estimation
 
+#### Unemployment Rates and Demographic Dependency Ratio
+
 The program [`indicadores/serie_rd_taxa_desemprego.R`](indicadores/serie_rd_taxa_desemprego.R) uses the previously generated Parquet files, selects the necessary columns with `arrow`, loads those columns into memory, and constructs the survey design using `PNADcIBGE::pnadc_design()`. Ratios are estimated using `survey::svyratio()`.
 
 It produces **annual and quarterly** series for:
@@ -77,10 +80,39 @@ Rates are stored as proportions in the CSV files and displayed as percentages in
 
 The original example and discussion are available in **[Stivali (2024), *Criando séries de indicadores a partir dos microdados da PNADC-IBGE* [Constructing Indicator Time Series from PNAD Contínua Microdata] (RPubs)](https://rpubs.com/mstivali/PNADCserie)**. Estimates produced from locally updated files may differ slightly from the results published in 2024.
 
+#### Working Hours and Working Time Distribution
+
+The program [`indicadores/serie_horas_trabalhadas.R`](indicadores/serie_horas_trabalhadas.R) uses quarterly Parquet files to estimate working hours by employment status (position in occupation).
+
+It produces:
+
+- Quarterly series of average usual and actual weekly hours worked in all jobs, disaggregated by the ten employment status categories defined by IBGE (`VD4009`).
+- Standard errors and 95% confidence intervals for the estimated means.
+- The distribution of employed persons by actual weekly hours worked, considering three mutually exclusive categories: up to 40 hours, more than 40 and up to 44 hours, and more than 44 hours.
+
+Estimates account for the complex survey design using the bootstrap replicate weights provided by IBGE. The program processes quarterly files individually and estimates usual and actual working hours jointly whenever their missing-value patterns coincide, reducing computational time.
+
+The time series cover all available quarterly files, while the working time distribution is calculated for a user-defined reference quarter (2025 Q4 in the current version).
+
+The working time distribution was originally developed in the context of discussions about changes to statutory working hours in Brazil. However, because the indicators refer to hours worked across all jobs, they should not be interpreted as direct estimates of the number of workers affected by changes in statutory working-time limits.
+
+
 ### Available Outputs
+
+**Unemployment and demographic indicators**
 
 - [Annual series (CSV)](outputs/taxas_desemprego_anual.csv) and [annual chart](outputs/desemprego_anual.png).
 - [Quarterly series (CSV)](outputs/taxas_desemprego_trimestral.csv) and [quarterly chart](outputs/desemprego_trimestral.png).
+
+**Working hours indicators**
+
+- [Quarterly working hours series (CSV)](outputs/horas_trabalhadas_trimestral.csv).
+- [Average usual and actual working hours by employment status (chart)](outputs/horas_trabalhadas_trimestral.png).
+- [Working time distribution (CSV)](outputs/distribuicao_jornada.csv).
+- [Working time distribution by employment status (chart)](outputs/distribuicao_jornada.png).
+
+**Longitudinal panel**
+
 - [Chart of observation losses during panel construction](outputs/graf_perdas_pnadc.png).
 
 CSV files and charts are included so that results can be inspected without downloading the microdata. RDS files used locally are not versioned.

@@ -25,3 +25,6 @@ Thumbs.db
 *.tmp
 *.log
 .Rproj.user
+
+# Planilhas de resultados locais
+*.xlsx
