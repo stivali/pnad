@@ -49,7 +49,7 @@ library("arrow")
 
 pnadc_anual_parquet <- "D:/Data/PNADC/Anual/parquet"
 pnadc_trim_parquet <- "D:/Data/PNADC/Trimestral/parquet"
-pnadc_resultados <- "D:/Dropbox/Programas/github/pnad/outputs"
+pnadc_resultados <- "outputs"
 
 ###############################################################################
 ## Variáveis necessárias para o desenho amostral
