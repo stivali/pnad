@@ -107,9 +107,12 @@ The working time distribution was originally developed in the context of discuss
 **Working hours indicators**
 
 - [Quarterly working hours series (CSV)](outputs/horas_trabalhadas_trimestral.csv).
-- [Average usual and actual working hours by employment status (chart)](outputs/horas_trabalhadas_trimestral.png).
 - [Working time distribution (CSV)](outputs/distribuicao_jornada.csv).
-- [Working time distribution by employment status (chart)](outputs/distribuicao_jornada.png).
+
+The script also generates two charts that are displayed during execution but not saved to disk:
+
+- Average usual and actual working hours by employment status.
+- Working time distribution by employment status.
 
 **Longitudinal panel**
 
@@ -121,7 +124,10 @@ CSV files and charts are included so that results can be inspected without downl
 
 **Data:** obtain PNAD Contínua microdata and the corresponding input specifications or dictionaries from the official [IBGE](https://www.ibge.gov.br/) sources. Raw microdata and generated Parquet files are not distributed in this repository.
 
-**R:** requires `PNADcIBGE`, `survey`, `tidyverse`, and `arrow`. Run the relevant scripts in `leitura/R/` to generate the Parquet files, then run `indicadores/serie_rd_taxa_desemprego.R`.
+**R:** requires `PNADcIBGE`, `survey`, `tidyverse`, and `arrow`. Run the relevant scripts in `leitura/R/` to generate the Parquet files, then run the desired indicator scripts in `indicadores/`:
+
+- `serie_rd_taxa_desemprego.R`
+- `serie_horas_trabalhadas.R`
 
 The R scripts use the following paths, which must be adapted to the local directory structure:
 
